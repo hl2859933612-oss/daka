@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>何昱洁★何俊熙专用</title>
+<style>
+    :root{
+        --bg:#0f1720;
+        --card:#172433;
+        --txt:#e6edf3;
+        --sub:#9fb0c4;
+        --acc:#38bdf8;
+        --ok:#34d399;
+        --red:#f87171;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    
+    body{
+        margin:0;padding:14px;min-height:100vh;color:var(--txt);
+        font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+        background: linear-gradient(135deg, #0a0f17, #16203a, #22142e, #0a0f17);
+        background-attachment: fixed;
+    }
+    
+    .wrap{max-width:540px;margin:0 auto}
+    
+    .grad-text{
+        background:linear-gradient( 90deg, #ff0080, #ff8c00, #ffd700, #00e5ff, #8a2be2, #ff0080 );
+        background-size:300% 100%; background-position:0% 50%;
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    
+    .rainbow-edge{position:relative; border:1px solid transparent; background-clip:padding-box; }
+    .rainbow-edge::before{
+        content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px;
+        background:linear-gradient( 90deg, #ff0080, #ff8c00, #ffd700, #00e5ff, #8a2be2, #ff0080 );
+        background-size:300% 100%; background-position:0% 50%;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite:xor; mask-composite:exclude;
+        pointer-events:none; z-index:0;
+    }
+    
+    h1{ font-size:16px; margin:0 0 12px; letter-spacing:1px; }
+    .box{ background:var(--card); border-radius:16px; padding:14px; margin-bottom:14px; }
+    .kids{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+    .kid-item{ display:flex; gap:6px; flex:1; min-width:110px; }
+    .kid-btn{ flex:1;padding:9px;border-radius:10px;border:none;background:#121c28;color:var(--sub);font-size:12px;cursor:pointer; }
+    .kid-btn.on{ background:linear-gradient(135deg,#7dd3fc,#38bdf8); color:#051018;font-weight:700; }
+    .kid-del-btn{ padding:0 8px;border-radius:10px;border:none; background:#2b1b22;color:#ff9aa2;font-size:11px;cursor:pointer; }
+    .add-row{display:flex;gap:8px;margin-bottom:12px}
+    .add-row input{ flex:1;padding:9px;border-radius:10px;border:none; background:#121c28;color:var(--txt);outline:none;font-size:13px; }
+    .add-row button{ padding:9px 12px;border-radius:10px;border:none; background:#1f3044;color:var(--txt);font-size:12px;cursor:pointer; }
+    .kpi{display:flex;gap:8px;margin-bottom:12px}
+    .kpi>div{ flex:1;background:#121c28;border:none;border-radius:12px;padding:10px 8px;text-align:center; }
+    .kpi small{display:block;font-size:10px;color:var(--sub);margin-bottom:4px}
+    .kpi b{font-size:17px}
+    .tip-red{ font-size:11px; color:var(--red); margin-bottom:8px; }
+
+    .group-title{
+        display:flex;justify-content:space-between;align-items:center;
+        margin:14px 0 8px 0;
+        font-size:14px;
+        color:#cbd5e1;
+    }
+    .group-progress{font-size:12px}
+    .group-progress.ok{color:var(--ok)}
+
+    .check-group{ display:grid;grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+    .check-item{ padding:8px 10px; border:none; border-radius:10px; background:#121c28; font-size:13px; display:flex; align-items:center; gap:6px; transition:0.2s;}
+    .check-item.checked{background:rgba(56,189,248,0.22)}
+
+    .row{display:flex;gap:8px;margin-bottom:10px}
+    .row textarea{ flex:1;padding:10px;border-radius:10px;border:none; background:#101a26;color:var(--txt);font-size:14px;outline:none; }
+    .btn-main{ width:100%;padding:12px;border:none;border-radius:12px;font-size:15px;font-weight:bold; color:#051018;background:linear-gradient(120deg,#7dd3fc,#38bdf8);cursor:pointer; }
+    .btn-main:active{transform:scale(0.99)}
+    .copy-row{display:flex;gap:8px;margin:10px 0;}
+    .copy-row button{ flex:1;padding:9px;border-radius:10px;border:none; background:#1f3044;color:var(--txt);font-size:12px;cursor:pointer; }
+    .calendar{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-top:10px; }
+    .cal-item{ aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:12px;border:none;background:#121c28;cursor:pointer; }
+    .cal-item.done{ background:rgba(52,211,153,0.18); color:var(--ok); }
+    .cal-item.other-month{opacity:0.25;cursor:default}
+    .month-head{display:flex;align-items:center;justify-content:space-between;margin:10px 0;font-size:14px}
+    .month-head button{ background:#121c28;color:var(--txt);border:none;border-radius:6px;padding:4px 8px;font-size:12px;cursor:pointer; }
+    .btm-buttons{margin-top:12px;display:flex;gap:8px}
+    .btm-buttons button{ flex:1;padding:8px;border-radius:10px;border:none; background:#172433;color:var(--sub);font-size:12px;cursor:pointer; }
+    .summary-block{ margin-top:12px;padding:10px;border:none;border-radius:10px;background:#121c28;font-size:12px;line-height:1.8; }
+    .hd-tip{font-size:11px;color:var(--red);margin:4px 0 4px;line-height:1.6;letter-spacing:.2px}
+    .sub-line{font-size:12px;color:var(--sub);margin:6px 0 12px;letter-spacing:.3px}
+    .speak-btn{margin-top:8px;width:100%;padding:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;color:#2a1600;border:1px solid transparent;border-radius:12px;background-image:linear-gradient(120deg,#ffd166,#ff9f43),linear-gradient(90deg,#ff0080,#ff8c00,#ffd700,#00e5ff,#8a2be2);background-origin:border-box;background-clip:padding-box,border-box}
+    .foot{margin-top:14px;font-size:11px;color:#4c6074;text-align:center}
+    .empty{padding:20px;text-align:center;color:var(--sub);font-size:13px}
+    
+    h1{font-size:19px;letter-spacing:1px}
+    .hd-tip{font-size:13px;color:var(--ok);margin:5px 0 3px}
+    .sub-line{font-size:13px;color:var(--red);margin:4px 0 12px}
+    .kid-btn{font-size:14px;padding:8px 12px}
+    .kid-del-btn{font-size:13px}
+    #kidNameInp{font-size:15px}
+    #addKidBtn{font-size:13.5px}
+    .kpi small{font-size:12.5px}
+    .kpi b{font-size:21px}
+    .tip-red{font-size:13px;line-height:1.75}
+    .check-item{font-size:15px;padding:11px 10px}
+    #noteInp{font-size:15px}
+    .btn-main{font-size:17px;padding:13px}
+    .speak-btn{font-size:17px;padding:12px}
+    .copy-row button,.btm-buttons button{font-size:13.5px;padding:10px}
+    .month-head,#monthTitle{font-size:16px}
+    #prevMonth,#nextMonth{font-size:14px;padding:5px 10px}
+    .summary-block{font-size:14px;line-height:1.9}
+    .empty{font-size:14px}
+    .foot{font-size:12.5px}
+    .speak-sub{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#101a26;color:#9fb0c4;font-size:13px;line-height:1.75}
+    .lock-tip{display:none;margin-top:8px;font-size:13px;color:#ffd166;line-height:1.7;text-align:center}
+    .btn-main.locked{background-image:linear-gradient(120deg,#3a4a5c,#2c3a49),linear-gradient(90deg,#ff0080,#ff8c00,#ffd700,#00e5ff,#8a2be2);color:#c7d3e0;cursor:not-allowed;opacity:.9}
+    .check-item input:disabled{cursor:not-allowed}
+    .check-item:has(input:disabled){opacity:.72}
+    #noteInp:disabled{opacity:.72;cursor:not-allowed}
+    .btm-buttons.danger?{}.danger{color:#ff9aa2!important}
+    
+    .pwd-mask{position:fixed;inset:0;background:rgba(4,8,14,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+    .pwd-mask.show{display:flex}
+    .pwd-box{width:100%;max-width:360px;padding:18px;border:1px solid transparent;border-radius:14px;background:#172433;background-image:linear-gradient(#172433,#172433),linear-gradient(90deg,#ff0080,#ff8c00,#ffd700,#00e5ff,#8a2be2);background-origin:border-box;background-clip:padding-box,border-box}
+    .pwd-title{font-size:17px;font-weight:700;margin-bottom:8px;color:#e6edf3}
+    .pwd-tip{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:10px}
+    #pwdInp{width:100%;padding:11px;border-radius:10px;border:1px solid #2c4358;background:#101a26;color:var(--txt);font-size:16px;outline:none}
+    .pwd-err{min-height:18px;font-size:13px;color:var(--red);margin:8px 0 4px}
+    .pwd-ops{display:flex;gap:10px}
+    .pwd-ops button{flex:1;padding:11px;font-size:15px;font-weight:700;border-radius:10px;border:none;cursor:pointer;background:#22334a;color:#cfdbe8}
+    #pwdOk{background:linear-gradient(120deg,#7dd3fc,#38bdf8);color:#051018}
+    #pwdForgot{display:none;width:100%;margin:2px 0 8px;padding:9px;font-size:13px;border-radius:9px;border:1px dashed #4a6178;background:transparent;color:#ff9aa2;cursor:pointer}
+    #pwdForgot:hover{background:#1c2938}
+</style>
+</head>
+<body>
+<div class="wrap">
+    
+    <h1 class="grad-text">何昱洁★何俊熙专用</h1>
+    <div class="hd-tip">✅ 每天坚持打卡，完成后复制报告发给家长检查</div>
+    <div class="sub-line">提示：爸爸提供，仅供记录，不可用于商业宣传</div>
+    
+    <div class="box rainbow-edge">
+        <div class="add-row">
+            <input id="kidNameInp" class="rainbow-edge" placeholder="输入孩子名字添加">
+            <button id="addKidBtn" class="rainbow-edge">新增</button>
+        </div>
+        <div class="kids" id="kidWrap"></div>
+        
+        <div class="kpi">
+            <div class="rainbow-edge"><small>累计打卡</small><b id="totalCnt">0</b></div>
+            <div class="rainbow-edge"><small>连续打卡</small><b id="seriesCnt">0</b></div>
+            <div class="rainbow-edge"><small>本月打卡</small><b id="monthCnt">0</b></div>
+        </div>
+        
+        <div class="tip-red">🔴提示：晚上9:30睡觉属于早睡，晚上22点过后属于晚睡</div>
+
+        <div id="taskWrap"></div>
+        
+        <div class="row">
+            <textarea id="noteInp" class="rainbow-edge" rows="2" placeholder="其它补充备注（选填）"></textarea>
+        </div>
+        
+        <button class="btn-main rainbow-edge" id="checkBtn">今日打卡</button>
+        <button class="speak-btn" id="speakBtn">🔊 朗读今日打卡</button>
+        
+        <div class="lock-tip" id="lockTip">🔒 今天已经打卡确定，勾选和备注都不能再改，明天自动重新开放</div>
+        <div class="speak-sub" id="speakSub"></div>
+        
+        <div class="copy-row">
+            <button id="copyToday" class="rainbow-edge">📋复制今日打卡报告</button>
+            <button id="copyMonth" class="rainbow-edge">📋复制本月总结报告</button>
+        </div>
+        
+        <div class="month-head">
+            <button id="prevMonth" class="rainbow-edge">◀</button>
+            <span id="monthTitle" class="grad-text"></span>
+            <button id="nextMonth" class="rainbow-edge">▶</button>
+        </div>
+        
+        <div class="calendar" id="calBox"></div>
+        <div class="summary-block rainbow-edge" id="summaryBlock">📊本月总结：</div>
+    </div>
+    <div class="btm-buttons">
+        <button id="exportBtn" class="rainbow-edge">导出备份JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+        <button id="importBtn" class="rainbow-edge">导入备份JSON</button>
+    </div>
+    
+    <div class="btm-buttons">
+        <button id="resetTodayBtn" class="rainbow-edge">🔁 重置今天（需家长密码）</button>
+        <button id="resetBtn" class="rainbow-edge danger">🔒 重置全部数据（需家长密码）</button>
+    </div>
+    
+    <div class="btm-buttons">
+        <button id="pwdResetBtn" class="rainbow-edge">🔑 修改家长密码（需原密码）</button>
+    </div>
+    <div class="foot">打完卡复制报告，微信粘贴发给家长检查<br><span style="color:#7dd3fc">打卡朗读版 v7 · 2026-12-18</span></div>
+</div>
+<div class="pwd-mask" id="pwdMask">
+    <div class="pwd-box">
+        <div class="pwd-title" id="pwdTitle">输入家长密码</div>
+        <div class="pwd-tip" id="pwdTip">重置会清空所有孩子和全部打卡记录，不可恢复</div>
+        <input type="password" id="pwdInp" placeholder="请输入家长密码" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="12">
+        <div class="pwd-err" id="pwdErr"></div>
+        <button id="pwdForgot">忘记密码？点这里重置密码（会清空全部数据）</button>
+        <div class="pwd-ops">
+            <button id="pwdCancel">取消</button>
+            <button id="pwdOk">确定</button>
+        </div>
+    </div>
+</div>
+<script>
+    const KEY_KIDS = "check_kids"; 
+    const KEY_RECORDS = "check_records";
+    let kidList = []; 
+    let records = []; 
+    let currentKid = ""; 
+    let showYear, showMonth;
+
+    const groupsDef = [
+        {
+            title:"🧺 生活小能手",
+            items:[
+                {key:"chore",icon:"🧹",name:"做家务"},
+                {key:"desk",icon:"🗂️",name:"整理书桌"},
+                {key:"bedfold",icon:"🛏️",name:"自己叠被子"},
+                {key:"teeth",icon:"🪥",name:"早晚刷牙"},
+                {key:"washhair",icon:"🧴",name:"自己洗头"},
+                {key:"eatontime",icon:"🍚",name:"按时吃饭"},
+                {key:"toyclean",icon:"🧸",name:"收拾玩具物品"},
+                {key:"washhand",icon:"🧼",name:"饭前洗手"},
+                {key:"drinkwater",icon:"💧",name:"多喝水"},
+                {key:"bagsort",icon:"🎒",name:"整理书包"},
+                {key:"prepSleepCloth",icon:"🛌",name:"自己准备睡觉衣物"}
+            ]
+        },
+        {
+            title:"📚 学习小达人",
+            items:[
+                {key:"read",icon:"📖",name:"阅读"},
+                {key:"recite",icon:"📜",name:"背诵"},
+                {key:"math",icon:"➗",name:"口算"},
+                {key:"calligraphy",icon:"✍️",name:"练字"},
+                {key:"homework",icon:"📝",name:"完成作业"},
+                {key:"draw",icon:"🎨",name:"画画"},
+                {key:"engread",icon:"🔤",name:"英语跟读"},
+                {key:"readRetell",icon:"📖",name:"课外阅读复述"},
+                {key:"readaloud",icon:"🎤",name:"课文朗读"}
+            ]
+        },
+        {
+            title:"🏃 运动小健将",
+            items:[
+                {key:"sport",icon:"⚽",name:"运动"},
+                {key:"rope",icon:"🤸",name:"跳绳"},
+                {key:"run",icon:"🏃‍♂️",name:"跑步"},
+                {key:"walk",icon:"🚶",name:"散步"},
+                {key:"stretch",icon:"🧘",name:"拉伸"},
+                {key:"eyemassage",icon:"👀",name:"眼保健操"}
+            ]
+        },
+        {
+            title:"⭐ 好习惯小标兵",
+            items:[
+                {key:"sleepEarly",icon:"🌙",name:"早睡"},
+                {key:"sleepLate",icon:"🌛",name:"晚睡"},
+                {key:"nophone",icon:"📵",name:"不玩手机"},
+                {key:"playPhone",icon:"📱",name:"玩手机"},
+                {key:"polite",icon:"💬",name:"礼貌说话"},
+                {key:"savefood",icon:"🌾",name:"节约粮食"},
+                {key:"notlitter",icon:"🗑️",name:"不乱扔垃圾"},
+                {key:"share",icon:"🤝",name:"懂得分享"},
+                {key:"helpother",icon:"🤗",name:"主动帮忙"},
+                {key:"notangry",icon:"😌",name:"不乱发脾气"},
+                {key:"bookprotect",icon:"📜",name:"爱护书本"},
+                {key:"notdelay",icon:"⏰",name:"做事不拖拉"},
+                {key:"correctfault",icon:"🙏",name:"知错就改"},
+                {key:"thinkmore",icon:"🤔",name:"遇事多思考"}
+            ]
+        }
+    ];
+    let taskList=[];
+    groupsDef.forEach(g=>{
+        g.items.forEach(t=>taskList.push(t));
+    });
+
+    function renderTaskHtml(){
+        const wrap=document.getElementById("taskWrap");
+        wrap.innerHTML="";
+        groupsDef.forEach(grp=>{
+            const gtitle=document.createElement("div");
+            gtitle.className="group-title";
+            gtitle.innerHTML=`<span>${grp.title}</span><span class="group-progress" data-g="${grp.title}">0/${grp.items.length}</span>`;
+            wrap.appendChild(gtitle);
+            const gbox=document.createElement("div");
+            gbox.className="check-group";
+            grp.items.forEach(it=>{
+                const lab=document.createElement("label");
+                lab.className="check-item rainbow-edge";
+                lab.dataset.key=it.key;
+                lab.innerHTML=`<input type="checkbox" id="${it.key}"> ${it.icon} ${it.name}`;
+                gbox.appendChild(lab);
+            });
+            wrap.appendChild(gbox);
+        });
+    }
+
+    function updateGroupProgress(){
+        const recObj=getKidRecords();
+        const today=todayKey();
+        const rec=recObj[today]||{};
+        groupsDef.forEach(grp=>{
+            let done=0;
+            grp.items.forEach(it=>{
+                if(rec[it.key]) done++;
+            });
+            const el=document.querySelector(`.group-progress[data-g="${grp.title}"]`);
+            if(el){
+                el.textContent=`${done}/${grp.items.length}`;
+                if(done>=grp.items.length) el.classList.add("ok");
+                else el.classList.remove("ok");
+            }
+            grp.items.forEach(it=>{
+                const dom=document.querySelector(`.check-item[data-key="${it.key}"]`);
+                if(dom){
+                    if(rec[it.key]) dom.classList.add("checked");
+                    else dom.classList.remove("checked");
+                }
+            })
+        })
+    }
+    
+    function initYM(){ 
+        const now=new Date(); 
+        showYear=now.getFullYear(); 
+        showMonth=now.getMonth(); 
+    }
+    
+    function load(){ 
+        try{ 
+            kidList=JSON.parse(localStorage.getItem(KEY_KIDS))||[]; 
+            records=JSON.parse(localStorage.getItem(KEY_RECORDS))||[]; 
+        }catch(e){ 
+            kidList=[];records=[]; 
+        } 
+        if(kidList.length>0) currentKid=kidList[0]; 
+        initYM(); 
+        renderTaskHtml();
+    }
+    
+    function saveKids(){localStorage.setItem(KEY_KIDS,JSON.stringify(kidList));}
+    function saveRec(){localStorage.setItem(KEY_RECORDS,JSON.stringify(records));}
+    
+    function getKidRecords(){ 
+        const obj={}; 
+        records.filter(r=>r.kid===currentKid).forEach(x=>{obj[x.date]=x;}); 
+        return obj; 
+    }
+    
+    function calcStat(){ 
+        const recObj=getKidRecords(); 
+        const keys=Object.keys(recObj).sort(); 
+        const total=keys.length; 
+        const now=new Date(); 
+        const y=now.getFullYear(),m=now.getMonth(); 
+        let monthCount=0; 
+        Object.keys(recObj).forEach(d=>{ 
+            const dd=new Date(d); 
+            if(dd.getFullYear()===y&&dd.getMonth()===m) monthCount++; 
+        }); 
+        let streak=0; 
+        let ptr=new Date(); 
+        while(true){ 
+            const ds = fmtDate(ptr); 
+            if(recObj[ds]){ 
+                streak++; 
+                ptr.setDate(ptr.getDate()-1); 
+            }else break; 
+        } 
+        return {total,streak,monthCount}; 
+    }
+    
+    function calcMonthSummary(){ 
+        const recObj=getKidRecords(); 
+        const stat={}; 
+        taskList.forEach(t=>stat[t.key]=0); 
+        Object.values(recObj).forEach(r=>{ 
+            const d=new Date(r.date);
+            if(d.getFullYear()===showYear && d.getMonth()===showMonth){ 
+                taskList.forEach(t=>{ 
+                    if(r[t.key]) stat[t.key]++; 
+                }) 
+            } 
+        }); 
+        return stat;
+    }
+    
+    function renderSummary(){ 
+        const s=calcMonthSummary(); 
+        const block=document.getElementById('summaryBlock'); 
+        let html=`<span class="grad-text">📊${showYear}年${showMonth+1}月总结</span><br>`;
+        groupsDef.forEach(g=>{
+            html+=`• ${g.title}<br>`;
+            g.items.forEach(t=>{
+                html +=` ${t.icon} ${t.name}：${s[t.key]} 天<br>`; 
+            })
+        })
+        block.innerHTML=html; 
+    }
+    
+    function renderCalendar(){ 
+        const calBox=document.getElementById("calBox"); 
+        const title=document.getElementById("monthTitle"); 
+        calBox.innerHTML=""; 
+        title.textContent=`${showYear}年${showMonth+1}月`; 
+        const first=new Date(showYear,showMonth,1); 
+        const last=new Date(showYear,showMonth+1,0); 
+        const startDay=first.getDay(); 
+        const totalDays=last.getDate(); 
+        const recObj=getKidRecords(); 
+        const prevLast=new Date(showYear,showMonth,0).getDate(); 
+        
+        for(let i=startDay-1;i>=0;i--){
+            const d=prevLast - i; 
+            const el=document.createElement("div"); 
+            el.className="cal-item rainbow-edge"; 
+            el.textContent=d; 
+            el.classList.add("other-month"); 
+            calBox.appendChild(el); 
+        } 
+        for(let d=1;d<=totalDays;d++){ 
+            const el=document.createElement("div"); 
+            const dateStr = `${showYear}-${String(showMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; 
+            el.className="cal-item rainbow-edge"; 
+            el.textContent=d; 
+            if(recObj[dateStr]){ 
+                el.classList.add("done"); 
+                el.onclick=()=>{ 
+                    const r=recObj[dateStr]; 
+                    let txt=`日期：${dateStr}\n`;
+                    groupsDef.forEach(g=>{
+                        txt+=`【${g.title}】\n`;
+                        g.items.forEach(t=>{
+                            txt +=`${t.icon}${t.name}：${r[t.key]?'✅是':'❌否'}\n`; 
+                        })
+                    })
+                    if(r.note) txt +=`备注：${r.note}`; 
+                    alert(txt); 
+                } 
+            } 
+            calBox.appendChild(el); 
+        } 
+    }
+    
+    function renderKids(){ 
+        const wrap=document.getElementById("kidWrap");wrap.innerHTML=""; 
+        kidList.forEach(name=>{ 
+            const itemDiv=document.createElement('div'); 
+            itemDiv.className="kid-item"; 
+            const btn=document.createElement("button"); 
+            btn.className="kid-btn rainbow-edge"+(name===currentKid?" on":""); 
+            btn.textContent = name; 
+            btn.onclick=function(){ currentKid=name; renderAll(); }; 
+            const delBtn=document.createElement('button'); 
+            delBtn.className="kid-del-btn rainbow-edge"; 
+            delBtn.textContent="删"; 
+            delBtn.onclick=function(){ 
+                if(!confirm(`确定删除【${name}】？该孩子全部打卡记录会清除！`)) return; 
+                kidList=kidList.filter(x=>x!==name); 
+                records=records.filter(r=>r.kid!==name); 
+                saveKids();saveRec(); 
+                currentKid=kidList.length>0?kidList[0]:""; 
+                renderAll(); 
+            }; 
+            itemDiv.appendChild(btn); 
+            itemDiv.appendChild(delBtn); 
+            wrap.appendChild(itemDiv); 
+        }); 
+    }
+    
+    function renderAll(){
+        renderKids(); 
+        renderCalendar(); 
+        renderSummary(); 
+        const stat=calcStat(); 
+        document.getElementById("totalCnt").textContent=stat.total; 
+        document.getElementById("seriesCnt").textContent=stat.streak; 
+        document.getElementById("monthCnt").textContent=stat.monthCount; 
+        applyDayLock(); 
+        updateGroupProgress();
+    }
+    
+    function applyDayLock(){ 
+        const today=todayKey(); 
+        const rec=records.find(r=>r.kid===currentKid&&r.date===today)||null; 
+        taskList.forEach(t=>{ 
+            const dom=document.getElementById(t.key); 
+            if(dom){ 
+                dom.checked=!!(rec&&rec[t.key]); 
+                dom.disabled=!!rec; 
+            } 
+        }); 
+        const note=document.getElementById("noteInp"); 
+        if(note){ 
+            note.value=rec?(rec.note||""):""; 
+            note.disabled=!!rec; 
+        } 
+        const btn=document.getElementById("checkBtn"); 
+        const lockTip=document.getElementById("lockTip"); 
+        if(btn){ 
+            if(currentKid&&rec){ 
+                btn.textContent="✅ 今天已打卡（已锁定，不可修改）"; 
+                btn.disabled=true; 
+                btn.classList.add("locked");
+            }else{ 
+                btn.textContent="今日打卡"; 
+                btn.disabled=!currentKid; 
+                btn.classList.remove("locked"); 
+            } 
+        } 
+        if(lockTip) lockTip.style.display=(currentKid&&rec)?"block":"none"; 
+    }
+    
+    document.getElementById('prevMonth').onclick=()=>{ showMonth--; renderAll(); }; 
+    document.getElementById('nextMonth').onclick=()=>{ showMonth++; renderAll(); };
+    
+    document.getElementById("copyToday").onclick=async function(){ 
+        if(!currentKid){ alert("请先选择孩子"); return; } 
+        const today=todayKey(); 
+        const recObj=getKidRecords(); 
+        const dayRec=recObj[today]; 
+        if(!dayRec){ alert("今日还没有打卡，请先完成今日打卡！"); return; } 
+        let text=`【${currentKid} 今日打卡 ${today}】\n`; 
+        if(dayRec.hm) text +=`打卡时间：${dayRec.hm}\n`;
+        groupsDef.forEach(g=>{
+            text+=`---${g.title}---\n`;
+            g.items.forEach(t=>{
+                text +=`${t.icon}${t.name}：${dayRec[t.key]?'✅完成':'❌未完成'}\n`; 
+            })
+        })
+        if(dayRec.note) text +=`备注：${dayRec.note}`; 
+        try{ 
+            await navigator.clipboard.writeText(text); 
+            alert("✅今日报告已复制！打开微信直接粘贴发送给家长"); 
+        }catch(e){
+            alert("复制失败，请手动复制文本：\n"+text); 
+        } 
+    };
+    
+    document.getElementById("copyMonth").onclick=async function(){ 
+        if(!currentKid){ alert("请先选择孩子"); return; } 
+        const s=calcMonthSummary(); 
+        let text=`==== ${currentKid} ${showYear}年${showMonth+1}月打卡总结 ====\n`;
+        groupsDef.forEach(g=>{
+            text+=`【${g.title}】\n`;
+            g.items.forEach(t=>{
+                text +=`${t.icon}${t.name}：${s[t.key]} 天\n`; 
+            })
+        })
+        try{ 
+            await navigator.clipboard.writeText(text); 
+            alert("✅本月总结已复制！微信粘贴发送"); 
+        }catch(e){ 
+            alert("复制失败，请手动复制：\n"+text); 
+        } 
+    };
+    
+    document.getElementById("checkBtn").onclick=function(){ 
+        if(!currentKid){alert("请先添加孩子");return;} 
+        const recData={}; 
+        taskList.forEach(t=>{ 
+            recData[t.key]=document.getElementById(t.key).checked; 
+        }) 
+        const note=document.getElementById("noteInp").value.trim(); 
+        const today=todayKey(); 
+        const exist = records.some(r=>r.kid===currentKid && r.date===today); 
+        if(exist){ 
+            alert("今天已经打卡确定了，不能修改。\n明天会自动重新开放，要改只能重置今天。"); 
+            renderAll(); 
+            return; 
+        } 
+        records.push({kid:currentKid, date:today, ...recData, note:note, hm:fmtTime(new Date()), t:Date.now() }); 
+        saveRec(); 
+        renderAll(); 
+        alert("✅打卡完成，可以复制报告发给家长检查"); 
+    };
+    
+    document.getElementById("addKidBtn").onclick=function(){ 
+        const inp=document.getElementById("kidNameInp"); 
+        const name=inp.value.trim(); 
+        if(!name){alert("请输入孩子名字");return;} 
+        if(kidList.includes(name)){alert("名字已存在");return;} 
+        kidList.push(name); 
+        saveKids(); 
+        currentKid=name; 
+        inp.value=""; 
+        renderAll(); 
+    };
+    
+    document.getElementById("exportBtn").onclick=function(){ 
+        const backup={kidList,records}; 
+        const text=JSON.stringify(backup,null,2); 
+        const blob=new Blob([text],{type:"application/json"}); 
+        const a=document.createElement("a"); 
+        a.href=URL.createObjectURL(blob); 
+        a.download="孩子打卡备份.json"; 
+        document.body.appendChild(a);a.click();a.remove(); 
+    };
+    
+    document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+    
+    document.getElementById("importFile").onchange=function(e){ 
+        const f=e.target.files[0]; 
+        if(!f) return; 
+        const reader=new FileReader(); 
+        reader.onload=ev=>{ 
+            try{ 
+                const obj=JSON.parse(ev.target.result); 
+                if(!obj.kidList||!obj.records) throw 1; 
+                kidList=obj.kidList; 
+                records=obj.records; 
+                saveKids();saveRec(); 
+                currentKid=kidList.length>0?kidList[0]:""; 
+                renderAll(); 
+                alert("导入成功"); 
+            }catch(err){
+                alert("导入失败，文件无效");
+            } 
+        }; 
+        reader.readAsText(f); 
+    };
+    
+    let spkOn=false, spkPaused=false, spkUtter=null, spkParts=[], spkIdx=0; 
+    function pad2(n){ return (n<10?"0":"")+n; } 
+    function fmtDate(d){ return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); } 
+    function fmtTime(d){ return pad2(d.getHours())+":"+pad2(d.getMinutes()); } 
+    function todayKey(){ return fmtDate(new Date()); }
+    
+    function buildSpeakText(){ 
+        if(!currentKid) return "还没有选择孩子，请先在上面添加或点一下孩子名字。";
+        const date=todayKey(); 
+        const dayRec=getKidRecords()[date]; 
+        const st=calcStat(); 
+        if(dayRec){ 
+            let t=currentKid+"小朋友，今天已经打完卡了。"; 
+            if(dayRec.hm){ 
+                const hh=parseInt(dayRec.hm.slice(0,2),10), mm=parseInt(dayRec.hm.slice(3),10); 
+                t += "今天的打卡时间是" + hh + "点" + (mm?mm+"分":"整") + "。"; 
+            } 
+            t += "请复制打卡报告发给家长审核。祝你天天开心快乐成长，加油小朋友！";
+            return t; 
+        } 
+        let t="今天是"+date.slice(5).replace("-","月")+"日，"+currentKid+"的打卡情况。"; 
+        if(!dayRec){ 
+            t += "今天还没有打卡，请完成项目再点今日打卡按钮。"; 
+        }else{ 
+            const done=taskList.filter(x=>dayRec[x.key]).map(x=>x.name); 
+            const und=taskList.filter(x=>!dayRec[x.key]).map(x=>x.name); 
+            t += done.length? "已经完成的项目有：" + done.join("、") + "。" : "今天还没有勾选完成的项目。"; 
+            if(und.length) t += "还没有完成的项目有：" + und.join("、") + "。"; 
+            if(dayRec.sleepEarly) t += "今天是早睡，晚上九点半左右就睡了，做得很好。"; 
+            else if(dayRec.sleepLate) t += "今天睡得比较晚，十点以后才睡，明天要早点休息。";
+            if(dayRec.note) t += "备注：" + dayRec.note + "。"; 
+        } 
+        t += "目前累计打卡"+st.total+"天，连续打卡"+st.streak+"天，本月打卡"+st.monthCount+"天。"; 
+        t += "提醒：晚上九点半睡觉属于早睡，晚上二十二点以后属于晚睡。"; 
+        return t; 
+    }
+    
+    function resetSpeakBtn(){ 
+        spkOn=false; spkPaused=false; spkIdx=0; spkParts=[]; 
+        const b=document.getElementById("speakBtn"); 
+        if(b) b.textContent="🔊 朗读今日打卡"; 
+        hideSub(); 
+    }
+    
+    function splitSpeak(t){ 
+        const arr=[]; let cur=""; 
+        t.split(/(?<=[。！？；，])/).forEach(seg=>{ 
+            if((cur+seg).length>55 && cur){ 
+                arr.push(cur); cur=seg; 
+            } else cur+=seg; 
+        }); 
+        if(cur.trim()) arr.push(cur); 
+        return arr.filter(x=>x.trim()); 
+    }
+    
+    function showSub(t){ 
+        const el=document.getElementById("speakSub"); 
+        if(el){ 
+            el.textContent="🔊 "+t; el.style.display="block"; 
+        } 
+    }
+    
+    function hideSub(){ 
+        const el=document.getElementById("speakSub"); 
+        if(el){ 
+            el.style.display="none"; el.textContent=""; 
+        } 
+    }
+    
+    function pickZhVoice(){ 
+        const vs=speechSynthesis.getVoices()||[]; 
+        return vs.filter(v=>/zh[-_]?CN|Chinese|中文|普通话/i.test((v.lang||"")+(v.name||"")))[0]||null;
+    }
+    
+    function speakNext(){ 
+        const b=document.getElementById("speakBtn"); 
+        if(!spkParts||spkIdx>=spkParts.length){ 
+            resetSpeakBtn(); return; 
+        } 
+        if(spkPaused) return; 
+        const part=spkParts[spkIdx]; 
+        showSub(part); 
+        const u=new SpeechSynthesisUtterance(part); 
+        u.lang="zh-CN"; u.rate=0.92; u.pitch=1; 
+        const v=pickZhVoice(); 
+        if(v) u.voice=v; 
+        u.onend=function(){ 
+            spkIdx++; 
+            if(!spkPaused){ 
+                if(spkIdx<spkParts.length) speakNext(); 
+                else resetSpeakBtn(); 
+            } 
+        }; 
+        u.onerror=function(e){ 
+            const code=(e&&e.error)||""; 
+            resetSpeakBtn(); 
+            if(code==="not-allowed"||code==="synthesis-failed"||code==="audio-busy"){ 
+                alert("朗读没出声：这个浏览器没有可用的中文语音。\n请用 Chrome 或手机自带浏览器打开本文件，或在手机设置里装中文语音包后再试。"); 
+            } 
+        }; 
+        spkUtter=u; 
+        speechSynthesis.speak(u); 
+    }
+    
+    function speakToday(){ 
+        const b=document.getElementById("speakBtn"); 
+        if(!("speechSynthesis" in window)){ 
+            alert("这个浏览器不支持朗读，请用 Chrome 或手机自带浏览器打开"); 
+            return; 
+        } 
+        if(spkOn && !spkPaused){ 
+            speechSynthesis.pause(); 
+            spkPaused=true; 
+            b.textContent="▶ 继续朗读"; 
+            return; 
+        }
+        if(spkOn && spkPaused){ 
+            speechSynthesis.resume(); 
+            spkPaused=false; 
+            b.textContent="⏸ 暂停朗读"; 
+            return; 
+        } 
+        const txt=buildSpeakText(); 
+        spkParts=splitSpeak(txt); 
+        spkIdx=0; 
+        spkPaused=false; 
+        spkOn=true; 
+        b.textContent="⏸ 暂停朗读"; 
+        speechSynthesis.cancel(); 
+        if((speechSynthesis.getVoices()||[]).length===0){ 
+            let waited=0; 
+            const timer=setInterval(function(){ 
+                waited+=120; 
+                if((speechSynthesis.getVoices()||[]).length>0){ 
+                    clearInterval(timer); 
+                    speakNext(); 
+                } else if(waited>=1200){ 
+                    clearInterval(timer); 
+                    speakNext(); 
+                } 
+            },120); 
+        }else{ 
+            setTimeout(speakNext,60); 
+        } 
+    }
+    
+    document.getElementById("speakBtn").onclick=speakToday; 
+    window.addEventListener("pagehide",function(){ 
+        if("speechSynthesis" in window) speechSynthesis.cancel(); 
+    });
+    
+    const KEY_PWD="check_parent_pwd"; 
+    let pwdPurpose="all"; 
+    let pwdForce=false; 
+    let pwdFirstWasForce=false; 
+    let pwdMode="verify"; 
+    let pwdFirst="";
+    
+    function hashPwd(x){ 
+        let h=5381; 
+        for(let i=0;i<x.length;i++){ 
+            h=((h<<5)+h+x.charCodeAt(i))|0; 
+        } 
+        return "h"+h; 
+    }
+    
+    function openPwd(mode,force){ 
+        pwdMode=mode; 
+        pwdFirst=""; 
+        pwdForce=!!force; 
+        const mask=document.getElementById("pwdMask"); 
+        document.getElementById("pwdCancel").style.display = pwdForce ? "none" : "block"; 
+        document.getElementById("pwdForgot").style.display = (mode==="verify") ? "block" : "none"; 
+        document.getElementById("pwdErr").textContent=""; 
+        document.getElementById("pwdInp").value=""; 
+        document.getElementById("pwdTitle").textContent = mode==="set" ? (pwdForce?"首次使用：请先设置家长密码":"设置家长密码（首次）") : (mode==="confirm" ? "再输入一次确认" : "输入家长密码"); 
+        document.getElementById("pwdTip").textContent = mode==="set" ? (pwdForce?"第一次使用必须设置一个只有家长知道的密码（至少4位，建议用数字），以后重置今天、重置全部数据都要用它":"第一次重置，请先设置一个只有家长知道的密码（建议4位以上数字）") : mode==="confirm" ? "请把刚才的密码再输入一次" : "重置会清空所有孩子和全部打卡记录，不可恢复"; 
+        mask.classList.add("show"); 
+        setTimeout(()=>document.getElementById("pwdInp").focus(),50);
+    }
+    
+    function closePwd(){ 
+        document.getElementById("pwdMask").classList.remove("show"); 
+        document.getElementById("pwdInp").value=""; 
+        document.getElementById("pwdErr").textContent=""; 
+        pwdForce=false; 
+    }
+    
+    document.getElementById("pwdCancel").onclick=closePwd; 
+    document.getElementById("pwdForgot").onclick=function(){ 
+        if(!confirm("重置密码会同时清空所有孩子姓名和全部打卡记录，然后重新设置密码。确定要这样做吗？")) return; 
+        kidList=[]; records=[]; currentKid=""; 
+        localStorage.removeItem(KEY_KIDS); 
+        localStorage.removeItem(KEY_RECORDS); 
+        localStorage.setItem(KEY_KIDS,"[]"); 
+        localStorage.setItem(KEY_RECORDS,"[]"); 
+        localStorage.removeItem(KEY_PWD); 
+        const nameInp=document.getElementById("kidNameInp"); 
+        if(nameInp) nameInp.value=""; 
+        const noteInp=document.getElementById("noteInp"); 
+        if(noteInp){ 
+            noteInp.value=""; noteInp.disabled=false; 
+        } 
+        taskList.forEach(t=>{ 
+            const d=document.getElementById(t.key); 
+            if(d){ d.checked=false; d.disabled=false; } 
+        }); 
+        initYM(); 
+        renderAll(); 
+        hideSub(); 
+        closePwd();
+        alert("已清空全部数据并清除旧密码，现在请设置新的家长密码。"); 
+        setTimeout(function(){ openPwd("set", true); }, 60); 
+    };
+    
+    document.getElementById("pwdMask").onclick=function(e){ 
+        if(e.target===this && !pwdForce) closePwd(); 
+    };
+    
+    document.getElementById("resetBtn").onclick=function(){ 
+        pwdPurpose="all"; 
+        if(!localStorage.getItem(KEY_PWD)){ 
+            openPwd("set"); return; 
+        } 
+        openPwd("verify"); 
+    };
+    
+    document.getElementById("pwdResetBtn").onclick=function(){ 
+        if(!localStorage.getItem(KEY_PWD)){ 
+            alert("还没有设置家长密码，请先点“重置全部数据”旁边的按钮设置密码"); 
+            return; 
+        } 
+        pwdPurpose="pwd"; 
+        openPwd("verify"); 
+    };
+    
+    document.getElementById("resetTodayBtn").onclick=function(){ 
+        if(!currentKid){ alert("请先选择孩子"); return; } 
+        pwdPurpose="today"; 
+        if(!localStorage.getItem(KEY_PWD)){ 
+            alert("还没有设置家长密码，请先点“重置全部数据”设置密码"); 
+            return; 
+        } 
+        openPwd("verify"); 
+    };
+    
+    document.getElementById("pwdInp").addEventListener("keydown",function(e){ 
+        if(e.key==="Enter"){ 
+            e.preventDefault(); 
+            document.getElementById("pwdOk").click(); 
+        } 
+    });
+    
+    document.getElementById("pwdOk").onclick=function(){
+        const v=document.getElementById("pwdInp").value.trim(); 
+        const err=document.getElementById("pwdErr"); 
+        if(v.length<4){ 
+            err.textContent="密码至少4位"; return; 
+        } 
+        if(pwdMode==="set"){ 
+            const wasForce=pwdForce; 
+            openPwd("confirm"); 
+            pwdFirst=v; 
+            pwdFirstWasForce=wasForce; 
+            return; 
+        } 
+        if(pwdMode==="confirm"){ 
+            if(v!==pwdFirst){ 
+                err.textContent="两次输入不一致，请重新输入"; 
+                document.getElementById("pwdInp").value=""; 
+                return; 
+            } 
+            localStorage.setItem(KEY_PWD,hashPwd(v)); 
+            closePwd(); 
+            alert(pwdPurpose==="pwd" ? "✅ 家长密码已修改成功，以后重置数据请用新密码。" : (pwdFirstWasForce ? "✅ 家长密码已设置好，可以开始使用了。以后重置今天或重置全部数据都要输入这个密码。" : "✅ 家长密码已设置。以后要重置数据必须输入这个密码。再点一次“重置全部数据”即可清空。")); 
+            return; 
+        } 
+        if(hashPwd(v)!==localStorage.getItem(KEY_PWD)){ 
+            err.textContent="密码不正确，不能重置"; return; 
+        } 
+        closePwd(); 
+        if(pwdPurpose==="pwd"){ 
+            openPwd("set"); 
+            document.getElementById("pwdTitle").textContent="设置新的家长密码"; 
+            document.getElementById("pwdTip").textContent="原密码已验证通过，请输入新的家长密码（至少4位）";
+            return; 
+        } 
+        if(pwdPurpose==="today"){ 
+            const today=todayKey(); 
+            const has=records.some(r=>r.kid===currentKid&&r.date===today); 
+            if(!has){ alert("今天还没有打卡，不用重置"); return; } 
+            if(!confirm("密码正确。确定清空【"+currentKid+"】今天的打卡记录，重新开放打卡？")) return; 
+            records=records.filter(r=>!(r.kid===currentKid&&r.date===today)); 
+            saveRec(); 
+            renderAll(); 
+            alert("✅ 已重置今天的打卡，现在可以重新勾选、重新打卡。"); 
+            return; 
+        } 
+        if(!confirm("密码正确。确定清空所有孩子和全部打卡记录？此操作不可恢复。")) return; 
+        kidList=[]; records=[]; currentKid=""; 
+        localStorage.removeItem(KEY_KIDS); 
+        localStorage.removeItem(KEY_RECORDS); 
+        localStorage.setItem(KEY_KIDS,"[]"); 
+        localStorage.setItem(KEY_RECORDS,"[]"); 
+        const nameInp=document.getElementById("kidNameInp"); 
+        if(nameInp) nameInp.value=""; 
+        const noteInp=document.getElementById("noteInp"); 
+        if(noteInp){ 
+            noteInp.value=""; noteInp.disabled=false; 
+        } 
+        taskList.forEach(t=>{ 
+            const d=document.getElementById(t.key); 
+            if(d){ d.checked=false; d.disabled=false; } 
+        }); 
+        initYM(); 
+        renderAll(); 
+        alert("✅ 已重置全部数据：所有孩子姓名、全部打卡记录都清空了。家长密码保留，下次重置仍需输入。"); 
+        window.scrollTo({top:0,behavior:"smooth"}); 
+    };
+    
+    load(); 
+    renderAll(); 
+    if(!localStorage.getItem(KEY_PWD)){ 
+        setTimeout(function(){ openPwd("set", true); }, 350); 
+    }
+</script>
+</body>
+</html>
